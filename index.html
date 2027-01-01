@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101212">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Nord Cloud</title>
+<link rel="icon" href="/logo.svg">
+<link rel="stylesheet" href="/app.css">
+<script defer src="/app.js"></script>
+</head>
+<body>
+<header><a id="brand" href="/"><img src="/logo.svg" width="35" height="35" alt="">Nord Cloud</a>
+<a id="jf" target="_blank" rel="noreferrer" hidden>Jellyfin ↗</a></header>
+<main>
+<section id="gate" hidden>
+<div class="graphic" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<p class="eyebrow">NORD CLOUD</p><h1>Cloud cinema</h1>
+<p>Pick a video from your TorBox account to copy to your private Telegram channel and watch in Jellyfin.</p>
+<form id="login">
+<label for="pass">Nord Cloud password</label>
+<input id="pass" type="password" autocomplete="current-password" required placeholder="App password">
+<button class="primary" type="submit">Sign in</button>
+<p role="alert" id="bad"></p>
+</form>
+<small>Use the password you set in HomeDroid for this app. Keep your API keys private.</small>
+</section>
+<section id="home" hidden>
+<div class="panel">
+<div class="graphic" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<p class="eyebrow">NORD CLOUD</p>
+<h1 id="free">Checking space…</h1>
+<div class="detail" id="destination">Reading your Jellyfin library</div>
+<select id="folder" aria-label="Movies folder" hidden></select>
+</div>
+<div id="diskerror" class="warn" role="alert" hidden></div>
+<aside id="connection"><p id="tg"></p><code id="pairing" hidden></code></aside>
+<nav><button id="videos" class="active">My TorBox</button><button id="downloads">Transfers <span id="count" hidden></span></button></nav>
+<section id="library">
+<form id="find"><label class="search">
+<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+<input id="term" type="search" placeholder="Search your TorBox files" aria-label="Search your TorBox files" maxlength="200" enterkeyhint="search"></label>
+<button type="submit" id="go">Search</button></form>
+<div class="sub"><h2 id="label">Recent videos</h2><button id="reload">Refresh</button></div>
+<div id="items"></div>
+<p id="empty" role="status"></p>
+<button id="more" hidden>Show more</button>
+</section>
+<section id="queue" hidden>
+<div class="sub"><h2>Telegram uploads</h2><button id="scan">Scan Jellyfin</button></div>
+<div id="jobs"></div>
+<button id="export">Export recovery index</button><p id="still">Uploads continue when you close Safari. Keep HomeDroid running on your phone.</p>
+</section>
+<footer><span>No local movie copy</span><button id="signout">Sign out</button></footer>
+</section>
+</main>
+<dialog id="confirm">
+<form id="send">
+<div class="sub"><h2>Copy to Telegram</h2><button type="button" id="dismiss" aria-label="Close">✕</button></div>
+<p id="filename"></p>
+<label for="name">Movie name <span id="suffix"></span></label>
+<input id="name" type="text" autocapitalize="words" required maxlength="190">
+<p class="detail">Include the release year for better matching.</p>
+<div class="info"><div id="where"></div><strong id="after"></strong></div>
+<div role="alert" id="modalerror"></div>
+<button type="submit" class="primary" id="save">Copy to Telegram</button>
+</form>
+</dialog>
+<div id="toast" role="status" hidden></div>
+</body>
+</html>
